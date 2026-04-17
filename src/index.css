@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #1c5c46; border-radius: 4px; }
+
+  /* Selection */
+  ::selection { background: #318e6a55; color: #f0f9f4; }
+}
+
+@layer components {
+  /* Message bubble — user */
+  .bubble-user {
+    @apply bg-jawa-700 text-jawa-50 rounded-2xl rounded-br-sm px-4 py-3
+           shadow-lg shadow-jawa-950/50 max-w-[78%] ml-auto;
+  }
+
+  /* Message bubble — bot */
+  .bubble-bot {
+    @apply bg-jawa-900/80 border border-jawa-800/60 text-jawa-100
+           rounded-2xl rounded-bl-sm px-4 py-3
+           shadow-md shadow-jawa-950/50 max-w-[88%];
+  }
+
+  /* Topic pill */
+  .topic-pill {
+    @apply px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200
+           cursor-pointer select-none;
+  }
+  .topic-pill-active {
+    @apply bg-jawa-600 border-jawa-500 text-jawa-50;
+  }
+  .topic-pill-inactive {
+    @apply bg-jawa-900/50 border-jawa-700/50 text-jawa-400
+           hover:border-jawa-600 hover:text-jawa-200;
+  }
+
+  /* Input area */
+  .chat-input {
+    @apply bg-jawa-900/60 border border-jawa-700/60 rounded-2xl
+           px-4 py-3 text-jawa-100 placeholder-jawa-500 text-sm leading-relaxed
+           focus:outline-none focus:border-jawa-500 focus:ring-1 focus:ring-jawa-500/30
+           transition-all duration-200 resize-none w-full;
+  }
+
+  /* Send button */
+  .btn-send {
+    @apply bg-jawa-600 hover:bg-jawa-500 active:scale-95
+           text-white rounded-xl p-2.5 transition-all duration-150
+           disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  /* Source chip */
+  .source-chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs
+           bg-soil-500/20 text-soil-300 border border-soil-600/30;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply bg-jawa-900/40 backdrop-blur-sm border border-jawa-800/50 rounded-2xl;
+  }
+}
+
+@layer utilities {
+  .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .pt-safe { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+
+  /* Grain texture overlay */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+}
